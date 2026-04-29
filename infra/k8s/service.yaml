@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: astute-kiranmayi-cb4b143f47-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: astute-kiranmayi-cb4b143f47
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

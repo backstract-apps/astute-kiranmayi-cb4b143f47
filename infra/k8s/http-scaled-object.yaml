@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: astute-kiranmayi-cb4b143f47-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-6d48d3-coll-04db91f3e6f84ef0a990ff6f475631c3/ # e.g. /infallible-naveen-... astute-kiranmayi-cb4b143f47/
+  scaleTargetRef:
+    name: astute-kiranmayi-cb4b143f47-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: astute-kiranmayi-cb4b143f47-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
